@@ -1,0 +1,14 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.safetensors
+*.npz
+/data/
+/images/
+/runs/
+/weights/
+/*-lab3-cxr/
+/*.csv

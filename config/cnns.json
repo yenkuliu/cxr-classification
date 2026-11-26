@@ -1,0 +1,96 @@
+{
+  "defaults": {
+    "pretrained": true,
+    "image_size": 256,
+    "workers": 4,
+    "threads": 4,
+    "seed": 42,
+    "epochs": 45,
+    "patience": 12,
+    "min_epochs": 18,
+    "batch_size": 8,
+    "accumulation_steps": 3,
+    "lr": 0.0001,
+    "head_lr": 0.0005,
+    "weight_decay": 0.001,
+    "warmup_epochs": 2,
+    "freeze_batchnorm": true,
+    "balance_start_epoch": 0,
+    "dropout": 0.4,
+    "focal_gamma": 2.0,
+    "gradient_clip": 1.0,
+    "amp": true,
+    "hflip": false
+  },
+  "models": {
+    "d121_256": {
+      "model": "densenet121",
+      "epochs": 25,
+      "patience": 7,
+      "min_epochs": 0,
+      "batch_size": 24,
+      "accumulation_steps": 1,
+      "lr": 3e-05,
+      "weight_decay": 0.0005,
+      "hflip": true
+    },
+    "d121_256_wd1e-3": {
+      "model": "densenet121",
+      "epochs": 25,
+      "patience": 7,
+      "min_epochs": 0,
+      "batch_size": 24,
+      "accumulation_steps": 1,
+      "lr": 3e-05,
+      "hflip": true
+    },
+    "d121_224": {
+      "model": "densenet121",
+      "image_size": 224,
+      "seed": 93000,
+      "epochs": 25,
+      "patience": 7,
+      "min_epochs": 0,
+      "batch_size": 24,
+      "accumulation_steps": 1,
+      "lr": 3e-05,
+      "weight_decay": 0.0005,
+      "hflip": true
+    },
+    "convnext_wd1e-5": {
+      "model": "convnext_tiny",
+      "weight_decay": 1e-05
+    },
+    "convnext_delayed": {
+      "model": "convnext_tiny",
+      "balance_start_epoch": 8
+    },
+    "d201_320": {
+      "model": "densenet201",
+      "image_size": 320,
+      "lr": 3e-05,
+      "warmup_epochs": 4
+    },
+    "convnext_256": {
+      "model": "convnext_tiny",
+      "batch_size": 12,
+      "accumulation_steps": 2
+    },
+    "effv2s_320": {
+      "model": "efficientnet_v2_s",
+      "image_size": 320,
+      "freeze_batchnorm": false
+    },
+    "d121_delayed": {
+      "model": "densenet121",
+      "batch_size": 24,
+      "accumulation_steps": 1,
+      "lr": 3e-05,
+      "balance_start_epoch": 8
+    },
+    "effb3_320": {
+      "model": "efficientnet_b3",
+      "image_size": 320
+    }
+  }
+}
